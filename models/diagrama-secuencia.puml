@@ -1,0 +1,17 @@
+@startuml
+actor "Administrador" as E
+participant "UI" as UI
+participant "ServicioAccesos" as S
+database "BD" as BD
+E -> UI : registrar acceso (salón, cantidad)
+UI -> S : POST /accesos
+S -> BD : bloquear salón (FOR UPDATE)
+S -> BD : calcular ocupación/cupo (v_ocupacion)
+alt (INGRESO y cupo >= cantidad) o (SALIDA y ocupación >= cantidad)
+S -> BD : INSERT acceso (INGRESO/SALIDA)
+S --> UI : 201 Created + nueva ocupación
+else
+S -> BD : ROLLBACK
+S --> UI : 409 problem+json "acceso inválido"
+end
+@enduml

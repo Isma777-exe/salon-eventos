@@ -1,0 +1,29 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+class Salon {
+ - id : UUID
+ - nombre : String
+ - capacidad : Integer
+ - pct_aviso : Numeric [0..1]
+}
+class Acceso {
+ - id : UUID
+ - salon_id : UUID
+ - tipo : TipoAcceso
+ - cantidad : Integer
+ - fecha : Date
+ - creado_en : Timestamp
+}
+enum TipoAcceso {
+ INGRESO
+ SALIDA
+}
+Salon "1" *-- "1..*" Acceso : registra >
+Acceso ..> TipoAcceso : <<use>>
+note bottom of Salon
+La ocupación NO es un atributo:
+se deriva de los accesos (RN-01)
+cupo = capacidad - ocupación; pct = ocupación / capacidad
+end note
+@enduml

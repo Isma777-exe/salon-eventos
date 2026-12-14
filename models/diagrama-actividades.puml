@@ -1,0 +1,18 @@
+@startuml
+|Administrador|
+start
+:Abre el panel de control de aforo;
+|Sistema|
+:Calcula ocupación (v_ocupacion);
+:Genera alertas y brechas (v_alerta_aforo);
+|Administrador|
+if (¿Hay salones en alerta?) then (sí)
+:Decide ampliar, subdividir o reprogramar según brecha;
+:Registra el acceso de control (INGRESO/SALIDA);
+else (no)
+:Continúa la operación;
+endif
+|Sistema|
+:Recalcula ocupación y actualiza el panel;
+stop
+@enduml

@@ -1,0 +1,89 @@
+# PLANIFICACION SPRINT 2:
+# Sprint 2 — Umbral, alertas, panel y resumen
+
+## Sprint Goal
+Responder la pregunta base: el administrador identifica los salones que superaron su
+`pct_aviso`, con brecha, panel ordenado y resumen, validado con el dataset dorado
+(RN-04, RN-05).
+
+## Duración y equipo
+- Duración: 1 semana (5 días hábiles). `N_días = 5`.
+- Equipo: 1 desarrollador.
+- Disponibilidad: 4 h reales/día → 20 h reales por sprint.
+
+## Capacidad
+Definida por:  
+$H_I(H_{RD}) = H_{RD} \times 0.65$
+
+Despejando las horas reales necesarias para el compromiso:  
+$H_{RD} = H_I / 0.65$
+
+| Concepto | Valor |
+|---|---|
+| Compromiso (horas ideales) | 11 h |
+| Horas reales requeridas = 11 / 0.65 | ≈ 16.92 h |
+| Horas reales disponibles (5 × 4) | 20 h |
+| Capacidad en horas ideales = 20 × 0.65 | 13 h |
+| Verificación | 11 ≤ 13 → holgura de 2 h ideales (~15 %) |
+
+## Sprint Backlog (historias + tareas)
+
+| ID | Elemento | h ideales | Estado |
+|---|---|---:|---|
+| H5 | **Configurar `pct_aviso` por salón** | **2** | Pendiente |
+| T5.1 | `UPDATE pct_aviso` con validación (>0, ≤100, o NULL) | 1 | Pendiente |
+| T5.2 | Pruebas: NULL→80; 80→NULL; fuera de rango rechazado | 1 | Pendiente |
+| H6 | **Consultar alertas con brecha** | **4** | Pendiente |
+| T6.1 | Vista `v_alerta_aforo` (`pct > pct_aviso`, `IS NOT NULL`, `brecha`) | 1.5 | Pendiente |
+| T6.2 | Prueba dataset dorado: Salón A alerta, brecha 10 | 0.5 | Pendiente |
+| T6.3 | Pruebas borde: B igualdad no alerta; C NULL no alerta | 1 | Pendiente |
+| T6.4 | Consulta / pantalla de alertas | 1 | Pendiente |
+| H7 | **Panel ordenado por brecha descendente** | **3** | Pendiente |
+| T7.1 | UI del panel con `ORDER BY brecha DESC` | 1.5 | Pendiente |
+| T7.2 | Pruebas: orden con varias alertas; panel vacío | 1 | Pendiente |
+| T7.3 | Verificar exclusión de igualdad y NULL del panel | 0.5 | Pendiente |
+| H8 | **Resumen de la pregunta base** | **2** | Pendiente |
+| T8.1 | Consulta `COUNT(*)` + `COALESCE(SUM(brecha),0)` | 1 | Pendiente |
+| T8.2 | Pruebas: dorado→1 alerta / brecha 10; sin alertas→0 / 0 | 1 | Pendiente |
+| | **Total Sprint 2** | **11** | |
+
+Orden sugerido por dependencias: H5 → H6 → H7 → H8.
+
+## Burndown (día 0)
+Fórmula: `pendiente_ideal(n) = Total − (Total / N_días) × n`  
+Con `Total = 11` y `N_días = 5` → se queman 2.2 h ideales por día.
+
+| Día (n) | Pendiente ideal (h) | Pendiente real (h) |
+|---:|---:|---:|
+| 0 | 11.0 | |
+| 1 | 8.8 | |
+| 2 | 6.6 | |
+| 3 | 4.4 | |
+| 4 | 2.2 | |
+| 5 | 0.0 | |
+
+> La columna **Real** se completa al cierre de cada día con las horas ideales restantes.
+
+## Bitácora
+Avance hacia el Goal + impedimentos.
+
+| Día | Avance hacia el Goal | Impedimentos (y mitigación) |
+|---:|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
+| 5 | | |
+
+<!-- Ejemplo de llenado:
+Día 1: "H5 completa (2 h). pct_aviso configurable y validado."
+       Impedimento: "Ninguno."
+Día 2: "H6 al 70 %. v_alerta_aforo creada; caso A (brecha 10) en verde."
+       Impedimento: "División entera truncaba pct → se corrigió con ::numeric."
+-->
+
+## Definition of Done
+- `pct_aviso` configurable por salón (rango válido o NULL).
+- `v_alerta_aforo` cumple RN-04/05; dataset dorado: solo A alerta, brecha 10.
+- Panel ordenado por brecha DESC; excluye igualdad y umbral NULL.
+- Resumen: nº alertas = 1 y brecha total = 10 en el dorado; 0 / 0 sin alertas.

@@ -1,0 +1,15 @@
+@startuml
+[*] --> SinUmbral : crear salón
+state SinUmbral : pct_aviso = null (RN-05)
+state EnNivel : pct <= pct_aviso (sin alerta)
+state EnAlerta : pct > pct_aviso (RN-04)
+SinUmbral --> EnNivel : configurar [pct <= pct_aviso]
+SinUmbral --> EnAlerta : configurar [pct > pct_aviso]
+EnNivel --> EnAlerta : ingreso [pct > pct_aviso]
+EnAlerta --> EnNivel : salida [pct <= pct_aviso]
+EnNivel --> EnNivel : ingreso [pct <= pct_aviso]
+EnAlerta --> EnAlerta : ingreso [pct > pct_aviso]
+EnNivel --> SinUmbral : desconfigurar (NULL)
+EnAlerta --> SinUmbral : desconfigurar (NULL)
+note right of EnNivel : La igualdad permanece aquí:\nno genera alerta (RN-04)
+@enduml

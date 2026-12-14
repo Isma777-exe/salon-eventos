@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+
+actor "Administrador de Salón" as Admin
+actor "Gerente" as Ger
+
+rectangle "Sistema de Control de Aforo" {
+  usecase "Registrar salón" as CU1
+  usecase "Registrar ingreso" as CU2
+  usecase "Registrar salida" as CU3
+  usecase "Validar ocupación/capacidad" as CU4
+  usecase "Consultar ocupación" as CU5
+  usecase "Configurar pct_aviso" as CU6
+  usecase "Consultar alertas con brecha" as CU7
+  usecase "Ver panel y resumen de alerta" as CU8
+}
+
+Admin --> CU1
+Admin --> CU2
+Admin --> CU3
+Admin --> CU5
+Admin --> CU6
+Admin --> CU7
+Admin --> CU8
+
+Ger --> CU8
+
+CU2 ..> CU4 : <<include>>
+CU3 ..> CU4 : <<include>>
+CU7 ..> CU5 : <<include>>
+CU8 ..> CU7 : <<include>>
+
+note right of CU4
+  RN-02: la operación inválida
+  se rechaza y no registra nada.
+end note
+
+@enduml

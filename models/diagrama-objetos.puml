@@ -1,0 +1,30 @@
+@startuml
+object "p1 : Salón" as p1 {
+nombre = "Salón A"
+capacidad = 100
+pct_aviso = 80
+}
+object "m1 : Acceso" as m1 {
+tipo = INGRESO
+cantidad = 100
+}
+object "m2 : Acceso" as m2 {
+tipo = SALIDA
+cantidad = 10
+}
+object "p2 : Salón" as p2 {
+nombre = "Salón B"
+capacidad = 100
+pct_aviso = 80
+}
+object "p3 : Salón" as p3 {
+nombre = "Salón C"
+capacidad = 100
+pct_aviso = null
+}
+p1 -- m1
+p1 -- m2
+note bottom of p1 : ocupación derivada = 100 - 10 = 90\npct 90 · cupo 10 → alerta (brecha 10)
+note bottom of p2 : pct 80 = pct_aviso, sin alerta (RN-04)
+note bottom of p3 : pct_aviso null, sin alerta (RN-05)
+@enduml
