@@ -1,5 +1,5 @@
 @startuml
-component "SPA (frontend)" as UI
+component "React" as UI
 component "API Control de Aforo" as API {
   component "Salones y Ocupación" as CE
   component "Accesos" as MV

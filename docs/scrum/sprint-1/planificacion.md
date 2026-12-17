@@ -28,7 +28,6 @@ $H_{RD} = H_I / 0.65$
 | Capacidad en horas ideales = 20 × 0.65 | 13 h |
 | Verificación | 13 ≤ 13 → cabe justo (100 %, sin holgura) |
 
-> Riesgo: al estar al 100 % de capacidad, cualquier impedimento pone en peligro el Goal.
 
 ## Sprint Backlog (historias + tareas)
 

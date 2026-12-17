@@ -11,7 +11,7 @@ skinparam node {
 title SIS-0321 · Sistema de Control de Aforo\nDiagrama de despliegue — .NET 10 LTS + PostgreSQL 18.7 (Docker Compose)
 
 node "PC del administrador\n(navegador)" as PC {
-  artifact "SPA\nAngular / React" as SPA
+  artifact "React" as SPA
 }
 
 node "Host Debian GNU/Linux\nDocker Engine · red «backend» (internal: true)" as HOST {
