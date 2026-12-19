@@ -9,6 +9,7 @@ public enum TipoAcceso
 public sealed record Salon(Guid Id, string Nombre, int Capacidad, decimal? PctAviso); // (decimal? PctAviso (RN-05)
 
 public sealed record Acceso(Guid SalonId, TipoAcceso Tipo, int Cantidad); 
+// RN-01: Ocupacion (saldo) calculado
 
 public sealed record Ocupacion(
     Guid SalonId,
@@ -22,6 +23,7 @@ public sealed record Ocupacion(
 {
     // RN-02 Regla de rechazo de acceso: Si la cantidad de personas que intenta 
     // ingresar es mayor a la capacidad del salón, se rechaza el acceso.
+// RN-03 Cantidad > 0, Capacidad > 0
     public bool Admite(Acceso acceso)
     {
         if (acceso.Cantidad <= 0)
@@ -33,7 +35,7 @@ public sealed record Ocupacion(
     }
 }
 
-// vista de alerta
+// RN-04: vista de alerta 
 public sealed record Alerta(
     Guid SalonId,
     string Nombre,
@@ -43,4 +45,5 @@ public sealed record Alerta(
     decimal PctAviso,
     decimal Brecha);
 
+// vista resumen
 public sealed record Resumen(long SalonesEnAlerta, decimal BrechaTotal);
